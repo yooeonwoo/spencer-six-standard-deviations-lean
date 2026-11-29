@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Six Standard Deviations Suffice (Spencer 1985) in Lean 4"
+  description: >-
+    A complete, sorry-free Lean 4 / Mathlib formalization of Joel Spencer's (1985) theorem
+    "Six standard deviations suffice" in combinatorial discrepancy theory: for every n and every
+    family of n subsets S_1, ..., S_n of {1, ..., n}, there exists a coloring chi : Fin n -> {-1, +1}
+    such that |sum_{j in S_i} chi(j)| <= 6 * sqrt(n) for every i. The proof establishes the
+    stronger constant 5.7 via Hoeffding's MGF bound for n <= 2^20 and iterative partial coloring
+    combining a weighted Gibbs pigeonhole lemma with a polynomial-method linear-independence
+    upper bound on constant-weight Hamming fibers. Matches SixStandardDeviations.six_standard_deviations
+    from google-deepmind/formal-conjectures verbatim.
+  authors:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["11K38", "05D40"]
+
+sources:
+  - title: "Six standard deviations suffice"
+    authors:
+      - "Joel Spencer"
+    id: "doi:10.1090/S0002-9947-1985-0784009-0"
+    type: "paper"
+    location: "https://doi.org/10.1090/S0002-9947-1985-0784009-0"
+    relationship: "formalizes"
+    note: >-
+      Trans. Amer. Math. Soc. 289 (1985), 679-706. Establishes discrepancy at most 6*sqrt(n)
+      for n sets on n elements via the partial coloring method.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Wikipedia/SixStandardDeviations.lean"
+    relationship: "builds-on"
+    note: >-
+      Matches SixStandardDeviations.six_standard_deviations verbatim in namespace and type.
+
+status:
+  scope: >-
+    Proves SixStandardDeviations.six_standard_deviations for all n : Nat without sorry,
+    native_decide, or custom axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-fable-5-2", "gemini-4-neon"]
+      framework: "AI-assisted Lean 4 formalization"
+      tool_setup: >-
+        Single-session Lean 4 formalization under human direction: Claude Fable 5.2 formalized the
+        complete 1,155-line proof from scratch (Hoeffding MGF bound for n <= 2^20, weighted Gibbs
+        pigeonhole lemma, polynomial-method dimension bound on constant-weight Hamming fibers, and
+        iterative 3/4-fraction partial coloring achieving constant 5.7 < 6); coordination,
+        originality audit, Lean 4.35.0-rc2 packaging, and independent verification by Eonwoo Yoo
+        with Gemini 4 Neon.
+      cost:
+        wall_time: "completed on 2026-11-29"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon Mac and GitHub Actions"
+      prompting_notes: >-
+        Human maintainer supplied the upstream Formal Conjectures statement and partial-coloring
+        blueprint, enforced strict originality and standard-axiom constraints, and ran independent
+        kernel and comparator checks.
+  spend_usd: "subscription-based"
+  notes: >-
+    Developed with AI assistance under human direction and verified mechanically by Lean 4,
+    leanchecker, and Palomar Comparator (Lean, NanoDa, and con-ron).
+
+fidelity:
+  divergences: >-
+    The theorem declaration SixStandardDeviations.six_standard_deviations matches
+    google-deepmind/formal-conjectures verbatim in namespace and type. No hypotheses were added,
+    strengthened, or weakened.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Eonwoo Yoo (statement fidelity audit, packaging, and mechanical verification)"
+  notes: >-
+    Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel
+    checks, leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and
+    con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
+
+alignment:
+  namespace: "SixStandardDeviations"
+  statements:
+    - source: "Spencer (1985), Trans. AMS 289: 679-706 / FormalConjectures SixStandardDeviations.lean"
+      lean: "SixStandardDeviations.six_standard_deviations"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match; proves discrepancy <= 6 * sqrt(n) unconditionally with standard axioms only."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
+  from Google DeepMind's Formal Conjectures repository (Apache-2.0).
